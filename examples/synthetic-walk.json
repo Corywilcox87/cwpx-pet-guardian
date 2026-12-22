@@ -1,0 +1,123 @@
+{
+  "pet_name": "Demo pet (synthetic)",
+  "started": 1000,
+  "ended": 1060,
+  "duration_minutes": 1,
+  "pet": [
+    {
+      "lat": 0.0,
+      "lon": 0.0,
+      "timestamp": 1000,
+      "accuracy": 5
+    },
+    {
+      "lat": 0.0,
+      "lon": 0.0001,
+      "timestamp": 1015,
+      "accuracy": 5
+    },
+    {
+      "lat": 0.0,
+      "lon": 0.0002,
+      "timestamp": 1030,
+      "accuracy": 5
+    },
+    {
+      "lat": 0.0,
+      "lon": 0.00030000000000000003,
+      "timestamp": 1045,
+      "accuracy": 5
+    },
+    {
+      "lat": 0.0,
+      "lon": 0.0004,
+      "timestamp": 1060,
+      "accuracy": 5
+    }
+  ],
+  "phone": [
+    {
+      "lat": 5e-05,
+      "lon": 0.0,
+      "timestamp": 1000,
+      "accuracy": 5
+    },
+    {
+      "lat": 5e-05,
+      "lon": 0.0001,
+      "timestamp": 1015,
+      "accuracy": 5
+    },
+    {
+      "lat": 5e-05,
+      "lon": 0.0002,
+      "timestamp": 1030,
+      "accuracy": 5
+    },
+    {
+      "lat": 5e-05,
+      "lon": 0.00030000000000000003,
+      "timestamp": 1045,
+      "accuracy": 5
+    },
+    {
+      "lat": 5e-05,
+      "lon": 0.0004,
+      "timestamp": 1060,
+      "accuracy": 5
+    }
+  ],
+  "pet_metrics": {
+    "distance_m": 44.5,
+    "segments": [
+      [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0001,
+          0.0
+        ],
+        [
+          0.0002,
+          0.0
+        ],
+        [
+          0.00030000000000000003,
+          0.0
+        ],
+        [
+          0.0004,
+          0.0
+        ]
+      ]
+    ]
+  },
+  "phone_metrics": {
+    "segments": [
+      [
+        [
+          0.0,
+          5e-05
+        ],
+        [
+          0.0001,
+          5e-05
+        ],
+        [
+          0.0002,
+          5e-05
+        ],
+        [
+          0.00030000000000000003,
+          5e-05
+        ],
+        [
+          0.0004,
+          5e-05
+        ]
+      ]
+    ]
+  }
+}

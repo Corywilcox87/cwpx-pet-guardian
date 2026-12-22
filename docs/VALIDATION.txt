@@ -1,0 +1,34 @@
+test_accuracy (test_engine.EngineTests.test_accuracy) ... ok
+test_duplicate_and_prestart (test_engine.EngineTests.test_duplicate_and_prestart) ... ok
+test_dwell_reset (test_engine.EngineTests.test_dwell_reset) ... ok
+test_fix_skew (test_engine.EngineTests.test_fix_skew) ... ok
+test_future_fix (test_engine.EngineTests.test_future_fix) ... ok
+test_home_accuracy_buffer (test_engine.EngineTests.test_home_accuracy_buffer) ... ok
+test_invalid_gps (test_engine.EngineTests.test_invalid_gps) ... ok
+test_missing (test_engine.EngineTests.test_missing) ... ok
+test_no_distance_when_one_fix (test_engine.EngineTests.test_no_distance_when_one_fix) ... ok
+test_no_missing_accuracy_guess (test_engine.EngineTests.test_no_missing_accuracy_guess) ... ok
+test_retention_and_limit (test_engine.EngineTests.test_retention_and_limit) ... ok
+test_route_gaps_not_interpolated (test_engine.EngineTests.test_route_gaps_not_interpolated) ... ok
+test_route_point_cap (test_engine.EngineTests.test_route_point_cap) ... ok
+test_route_spike_not_counted (test_engine.EngineTests.test_route_spike_not_counted) ... ok
+test_separated (test_engine.EngineTests.test_separated) ... ok
+test_stale (test_engine.EngineTests.test_stale) ... ok
+test_together (test_engine.EngineTests.test_together) ... ok
+test_uncertain_interval (test_engine.EngineTests.test_uncertain_interval) ... ok
+test_departure_walk_return (test_runtime_simulated.RuntimeTests.test_departure_walk_return) ... ok
+test_manual_end_does_not_restart (test_runtime_simulated.RuntimeTests.test_manual_end_does_not_restart) ... ok
+test_manual_hardware_not_owned (test_runtime_simulated.RuntimeTests.test_manual_hardware_not_owned) ... ok
+test_missing_no_separation (test_runtime_simulated.RuntimeTests.test_missing_no_separation) ... ok
+test_stale_coordinates_not_refreshed (test_runtime_simulated.RuntimeTests.test_stale_coordinates_not_refreshed) ... ok
+test_unavailable_switch_retries (test_runtime_simulated.RuntimeTests.test_unavailable_switch_retries) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 0.011s
+
+OK
+
+Local checks: Python syntax compilation, JSON parsing, YAML parsing, and route viewer JavaScript syntax (when Node is available).
+Real Home Assistant runtime test: NOT RUN (Home Assistant unavailable in authoring environment).
+Real phone/collar: NOT RUN. HACS/hassfest CI: NOT RUN. Publication: NOT PERFORMED.
+Synthetic data only. No live configuration, private keys, tokens, or live GPS routes were copied.

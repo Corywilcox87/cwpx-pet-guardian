@@ -1,0 +1,118 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Choose pet and companion",
+        "description": "Set up your tracker and Companion app in Home Assistant first. Choose their GPS entities.",
+        "data": {
+          "pet_name": "Pet name",
+          "pet_tracker": "Pet GPS tracker",
+          "phone_tracker": "Companion phone GPS tracker",
+          "home_zone": "Home zone"
+        }
+      },
+      "controls": {
+        "title": "Tracking, alerts and privacy",
+        "description": "Select optional tracker controls and tune thresholds. Sound is manual only.",
+        "data": {
+          "live_switch": "Tracker live GPS switch (optional)",
+          "light_switch": "Tracker LED switch (optional)",
+          "sound_switch": "Tracker sound switch (optional)",
+          "home_evidence": "Pet-specific indoor presence binary sensor (optional)",
+          "indoor_location": "Verified indoor location sensor (optional)",
+          "notify_service": "Notification action (e.g. notify.mobile_app_my_phone)",
+          "auto_live": "Request live GPS on confirmed departure",
+          "auto_light": "Turn LED on with Guardian tracking",
+          "auto_walk": "Automatically log accompanied walks",
+          "wake_on_home_loss": "Attempt wake after pet-specific home signal disappears",
+          "refresh_phone": "Request phone GPS refresh during tracking",
+          "max_age": "Maximum observation age",
+          "max_accuracy": "Maximum reported GPS error",
+          "near_m": "Together radius",
+          "far_m": "Separation radius",
+          "departure_delay": "Departure / together confirmation",
+          "return_delay": "Return confirmation",
+          "separation_delay": "Separation confirmation",
+          "retention_days": "Private route retention"
+        },
+        "data_description": {
+          "live_switch": "Select only the live GPS switch of this pet\u2019s tracker. Leave blank to disable hardware control.",
+          "light_switch": "Only the selected tracker LED.",
+          "sound_switch": "Optional manual 10-second sound request; not a guaranteed hardware timer.",
+          "home_evidence": "Use only a pet-specific sensor; ordinary room occupancy or an unidentified cat is not proof of presence.",
+          "indoor_location": "Read-only display of an existing verified room sensor, not a new recognition system.",
+          "notify_service": "Leave blank for persistent Home Assistant notifications. Use a pre-existing notify.mobile_app action for phone refresh.",
+          "wake_on_home_loss": "A wake attempt is not confirmation of departure.",
+          "max_age": "HA observation age, not necessarily device GPS fix time.",
+          "near_m": "Together requires both fixes and their combined reported error to fit within this radius.",
+          "far_m": "Separation requires the distance minus combined errors to exceed this radius."
+        }
+      }
+    },
+    "error": {
+      "name_required": "Enter a pet name.",
+      "same_tracker": "Choose different GPS entities for pet and companion.",
+      "thresholds": "Separation radius must exceed together radius.",
+      "notify_invalid": "Enter an existing notify action, such as notify.mobile_app_my_phone.",
+      "mobile_notify_required": "Phone refresh requires a mobile_app notification action.",
+      "home_evidence_required": "Select a pet-specific home presence sensor to enable loss-based wake.",
+      "switch_conflict": "Each tracker switch must be distinct and cannot be shared with another pet.",
+      "wrong_device": "The selected switch belongs to a different device.",
+      "already_configured": "This pet GPS tracker already has a Guardian entry."
+    },
+    "abort": {
+      "already_configured": "That tracker has already been configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Guardian settings",
+        "data": {
+          "live_switch": "Tracker live GPS switch (optional)",
+          "light_switch": "Tracker LED switch (optional)",
+          "sound_switch": "Tracker sound switch (optional)",
+          "home_evidence": "Pet-specific indoor presence binary sensor (optional)",
+          "indoor_location": "Verified indoor location sensor (optional)",
+          "notify_service": "Notification action (e.g. notify.mobile_app_my_phone)",
+          "auto_live": "Request live GPS on confirmed departure",
+          "auto_light": "Turn LED on with Guardian tracking",
+          "auto_walk": "Automatically log accompanied walks",
+          "wake_on_home_loss": "Attempt wake after pet-specific home signal disappears",
+          "refresh_phone": "Request phone GPS refresh during tracking",
+          "max_age": "Maximum observation age",
+          "max_accuracy": "Maximum reported GPS error",
+          "near_m": "Together radius",
+          "far_m": "Separation radius",
+          "departure_delay": "Departure / together confirmation",
+          "return_delay": "Return confirmation",
+          "separation_delay": "Separation confirmation",
+          "retention_days": "Private route retention"
+        },
+        "data_description": {
+          "live_switch": "Select only the live GPS switch of this pet\u2019s tracker. Leave blank to disable hardware control.",
+          "light_switch": "Only the selected tracker LED.",
+          "sound_switch": "Optional manual 10-second sound request; not a guaranteed hardware timer.",
+          "home_evidence": "Use only a pet-specific sensor; ordinary room occupancy or an unidentified cat is not proof of presence.",
+          "indoor_location": "Read-only display of an existing verified room sensor, not a new recognition system.",
+          "notify_service": "Leave blank for persistent Home Assistant notifications. Use a pre-existing notify.mobile_app action for phone refresh.",
+          "wake_on_home_loss": "A wake attempt is not confirmation of departure.",
+          "max_age": "HA observation age, not necessarily device GPS fix time.",
+          "near_m": "Together requires both fixes and their combined reported error to fit within this radius.",
+          "far_m": "Separation requires the distance minus combined errors to exceed this radius."
+        }
+      }
+    },
+    "error": {
+      "name_required": "Enter a pet name.",
+      "same_tracker": "Choose different GPS entities for pet and companion.",
+      "thresholds": "Separation radius must exceed together radius.",
+      "notify_invalid": "Enter an existing notify action, such as notify.mobile_app_my_phone.",
+      "mobile_notify_required": "Phone refresh requires a mobile_app notification action.",
+      "home_evidence_required": "Select a pet-specific home presence sensor to enable loss-based wake.",
+      "switch_conflict": "Each tracker switch must be distinct and cannot be shared with another pet.",
+      "wrong_device": "The selected switch belongs to a different device.",
+      "already_configured": "This pet GPS tracker already has a Guardian entry."
+    }
+  }
+}

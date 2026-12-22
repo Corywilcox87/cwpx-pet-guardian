@@ -1,0 +1,5 @@
+# Privacy and storage
+
+Only configured pet/companion GPS entity data are processed. Store uses HA's instance storage, not a publicly served folder. Each entry has its own archive, and routes are collected only within logged sessions. Data include timestamped latitude/longitude, reported accuracy, duration, quality gaps and a random session ID. Default retention is 30 days and can be changed to 1–90 days. A hard limit of 100 walks and 5,000 observations per source per walk bounds storage.
+
+Guardian creates no network endpoint or telemetry service. Existing Home Assistant, Tractive, Companion app, chosen notification action and map tile providers have their own network behavior. HA Recorder and backups may retain more data than Guardian; deleting the integration does not erase those copies. Only administrators can export historical Guardian routes, which may reveal home addresses and daily habits. Use the local viewer rather than public map uploads. Install only for pets and companion devices whose users have agreed to the tracking.

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; img-src data:">
+<title>CWPX Pet Guardian • Offline route viewer</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,sans-serif;background:#102322;color:#e9f6f2}
+body{max-width:900px;margin:auto;padding:24px}h1{font-size:clamp(1.7rem,5vw,2.6rem);margin:.2em 0}
+p{color:#afc9bf;line-height:1.5}section{background:#172e2b;border:1px solid #36504a;border-radius:16px;padding:20px;margin:18px 0}
+input,textarea,button{font:inherit}textarea{box-sizing:border-box;width:100%;background:#0f221f;color:#e9f6f2;border:1px solid #56756a;border-radius:8px;padding:8px}
+button{background:#78e6c1;color:#102322;border:0;border-radius:8px;padding:10px 14px;font-weight:700;cursor:pointer}
+svg{width:100%;display:block;border-radius:12px;background:#102322}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}.stat{border:1px solid #36504a;border-radius:10px;padding:12px}.stat strong{display:block;font-size:1.5rem;margin-top:5px}label{display:block;margin-bottom:9px}.legend{display:flex;gap:18px;flex-wrap:wrap}.pet{color:#78e6c1}.person{color:#7da9f7}
+</style>
+</head>
+<body>
+<h1>Pet Guardian · Walk route</h1>
+<p>Private offline route viewer. Load an export from your Home Assistant administrator action. Nothing leaves this page.</p>
+<section>
+<label for="file">Load exported walk JSON</label><input id="file" type="file" accept=".json,application/json">
+<p>Or paste the JSON response below.</p>
+<textarea id="payload" rows="5" aria-label="Walk JSON"></textarea>
+<p><button id="load">Plot walk</button> <button id="clear">Clear</button></p>
+<div id="status" role="status" aria-live="polite">No route loaded.</div>
+</section>
+<section id="result" hidden>
+<h2 id="name">Walk</h2>
+<div class="stats" id="stats"></div>
+<p class="legend"><span class="pet">● Pet collar</span><span class="person">● Companion GPS</span><span>North up · no online basemap</span></p>
+<svg id="plot" viewBox="0 0 800 480" role="img" aria-label="Recorded route and GPS observations"></svg>
+<p>Lines break at missing or implausible GPS observations. Dot tooltips show observation time and reported accuracy. Measured distance is partial, not necessarily total walk distance.</p>
+</section>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const ns = "http://www.w3.org/2000/svg";
+function el(tag, attrs) { const x=document.createElementNS(ns,tag); Object.entries(attrs).forEach(([k,v])=>x.setAttribute(k,String(v))); return x; }
+const valid = p => p && Number.isFinite(p.lat) && Number.isFinite(p.lon) && Math.abs(p.lat)<=90 && Math.abs(p.lon)<=180 && Number.isFinite(p.timestamp);
+function stat(label,value){const div=document.createElement("div");div.className="stat";div.append(document.createTextNode(label));const strong=document.createElement("strong");strong.textContent=value;div.append(strong);return div;}
+function render(raw){
+ const d=raw.service_response||raw.response||raw;
+ if(!Array.isArray(d.pet)||!Array.isArray(d.phone))throw Error("Expected a Pet Guardian walk export.");
+ const groups=[{points:d.pet.filter(valid),metrics:d.pet_metrics,color:"#78e6c1"},{points:d.phone.filter(valid),metrics:d.phone_metrics,color:"#7da9f7"}];
+ const all=groups.flatMap(g=>g.points);
+ $("result").hidden=false;$("name").textContent=(d.pet_name||"Pet")+" · "+(Number.isFinite(d.started)?new Date(d.started*1000).toLocaleString():"Walk");
+ const m=d.pet_metrics||{}, distance=Number.isFinite(m.distance_m)?(m.distance_m/1609.344).toFixed(3)+" mi":"Unavailable";
+ $("stats").replaceChildren(stat("Duration",Number.isFinite(d.duration_minutes)?d.duration_minutes+" min":"Unavailable"),stat("Measured collar distance",distance),stat("Collar points",groups[0].points.length),stat("Phone points",groups[1].points.length));
+ const plot=$("plot");plot.replaceChildren();
+ if(!all.length){$("status").textContent="No GPS observations in this walk.";return;}
+ let lats=all.map(p=>p.lat),lons=all.map(p=>p.lon),a=Math.min(...lats),b=Math.max(...lats),c=Math.min(...lons),f=Math.max(...lons),mid=(a+b)/2,cos=Math.max(.01,Math.cos(mid*Math.PI/180)),scale=Math.min(730/Math.max((f-c)*cos,.0001),410/Math.max(b-a,.0001));
+ const xy=(lon,lat)=>[400+(lon-(c+f)/2)*cos*scale,240-(lat-mid)*scale];
+ for(let x=0;x<800;x+=40)plot.append(el("line",{x1:x,x2:x,y1:0,y2:480,stroke:"#294541","stroke-width":1}));
+ for(let y=0;y<480;y+=40)plot.append(el("line",{y1:y,y2:y,x1:0,x2:800,stroke:"#294541","stroke-width":1}));
+ for (const g of groups){
+   for(const segment of (Array.isArray(g.metrics?.segments)?g.metrics.segments:[])){
+     if(!Array.isArray(segment))continue;
+     const pts=segment.filter(p=>Array.isArray(p)&&p.length===2&&Number.isFinite(p[0])&&Number.isFinite(p[1]));
+     if(pts.length>1)plot.append(el("polyline",{points:pts.map(p=>xy(...p).join(",")).join(" "),fill:"none",stroke:g.color,"stroke-width":4,"stroke-linecap":"round","stroke-linejoin":"round"}));
+   }
+   for(const p of g.points){const [x,y]=xy(p.lon,p.lat),dot=el("circle",{cx:x,cy:y,r:3.5,fill:g.color});const label=el("title",{});label.textContent=new Date(p.timestamp*1000).toLocaleString()+" · accuracy "+p.accuracy+" m";dot.append(label);plot.append(dot);}
+ }
+ $("status").textContent="Route plotted locally.";
+}
+function load(v){try{render(JSON.parse(v));}catch(e){$("status").textContent="Unable to plot: "+e.message;$("result").hidden=true;}}
+$("file").addEventListener("change",async e=>{const f=e.target.files[0];if(f){if(f.size>10_000_000){$("status").textContent="File too large.";return;}load(await f.text());}});
+$("load").addEventListener("click",()=>load($("payload").value));
+$("clear").addEventListener("click",()=>{$("file").value="";$("payload").value="";$("plot").replaceChildren();$("result").hidden=true;$("status").textContent="No route loaded.";});
+</script>
+</body>
+</html>

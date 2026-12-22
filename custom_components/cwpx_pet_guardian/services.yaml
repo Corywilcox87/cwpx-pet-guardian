@@ -1,0 +1,44 @@
+generate_dashboard:
+  name: Generate dashboard configuration
+  description: Returns native Lovelace config for the selected pet. Administrator only.
+  fields:
+    entry_id:
+      name: Guardian entry ID
+      required: true
+      selector:
+        config_entry:
+          integration: cwpx_pet_guardian
+export_walk:
+  name: Export completed walk
+  description: Returns private GPS observations and gap-aware route segments. Administrator only.
+  fields:
+    entry_id:
+      name: Guardian entry ID
+      required: true
+      selector:
+        config_entry:
+          integration: cwpx_pet_guardian
+    walk_id:
+      name: Walk ID (omit for latest)
+      selector:
+        text:
+clear_history:
+  name: Clear Guardian history
+  description: Deletes the integration's local walk archive and active walk, not HA recorder data. Administrator only.
+  fields:
+    entry_id:
+      name: Guardian entry ID
+      required: true
+      selector:
+        config_entry:
+          integration: cwpx_pet_guardian
+walk_history:
+  name: List completed walks
+  description: Returns summary records and walk IDs for later export. Administrator only.
+  fields:
+    entry_id:
+      name: Guardian entry ID
+      required: true
+      selector:
+        config_entry:
+          integration: cwpx_pet_guardian
